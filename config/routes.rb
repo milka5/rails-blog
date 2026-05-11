@@ -1,10 +1,7 @@
 Rails.application.routes.draw do
-  get "home/index"
-  # Головна сторінка з нашим дизайном
-  root 'home#index'
-
-  # API для роботи з постами
-  namespace :api do
-    resources :posts, only: [:index, :create, :update, :destroy]
-  end
+  # Робимо сторінку index головною
+  root 'posts#index'
+  
+  # Цей рядок автоматично створює маршрути для index, show, new, edit, create, update, destroy
+  resources :posts
 end
